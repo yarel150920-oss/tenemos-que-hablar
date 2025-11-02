@@ -1,0 +1,26 @@
+archivo 3
+
+window.onload = function() {
+    // Música
+    const music = document.getElementById('bg-music');
+    music.play().catch(error => {
+        console.log('Auto-play prevented:', error);
+    });
+
+    // Slideshow
+    const slides = document.getElementsByClassName("slide");
+    let index = 0;
+    setInterval(() => {
+        for (let i = 0; i < slides.length; i++) {
+            slides[i].style.display = "none";
+        }
+        slides[index].style.display = "block";
+        index = (index + 1) % slides.length;
+    }, 2000);
+
+    // Compartir por WhatsApp
+    document.getElementById('share-btn').onclick = function() {
+        const url = window.location.href;
+        window.open(`https://wa.me/?text=Mira%20esto%20que%20hice%20para%20ti:%20${encodeURIComponent(url)}`);
+    };
+};
